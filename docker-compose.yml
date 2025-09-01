@@ -554,160 +554,6 @@ services:
         bind:
           selinux: z
           create_host_path: true
-  device-rest:
-    command:
-      - /device-rest
-      - --registry
-      - -cp=keeper.http://edgex-core-keeper:59890
-    container_name: edgex-device-rest
-    depends_on:
-      core-common-config-bootstrapper:
-        condition: service_started
-        required: true
-      core-data:
-        condition: service_started
-        required: true
-      core-keeper:
-        condition: service_started
-        required: true
-      core-metadata:
-        condition: service_started
-        required: true
-      security-bootstrapper:
-        condition: service_started
-        required: true
-    entrypoint:
-      - /edgex-init/ready_to_run_wait_install.sh
-    environment:
-      CLIENTS_SECURITY_SECRETSTORE_SETUP_HOST: edgex-security-secretstore-setup
-      EDGEX_SECURITY_SECRET_STORE: "true"
-      PROXY_SETUP_HOST: edgex-security-proxy-setup
-      SECRETSTORE_HOST: edgex-secret-store
-      SERVICE_HOST: edgex-device-rest
-      STAGEGATE_BOOTSTRAPPER_HOST: edgex-security-bootstrapper
-      STAGEGATE_BOOTSTRAPPER_STARTPORT: "54321"
-      STAGEGATE_DATABASE_HOST: edgex-postgres
-      STAGEGATE_DATABASE_PORT: "5432"
-      STAGEGATE_DATABASE_READYPORT: "5432"
-      STAGEGATE_PROXYSETUP_READYPORT: "54325"
-      STAGEGATE_READY_TORUNPORT: "54329"
-      STAGEGATE_REGISTRY_HOST: edgex-core-keeper
-      STAGEGATE_REGISTRY_PORT: "59890"
-      STAGEGATE_REGISTRY_READYPORT: "54324"
-      STAGEGATE_SECRETSTORESETUP_HOST: edgex-security-secretstore-setup
-      STAGEGATE_SECRETSTORESETUP_TOKENS_READYPORT: "54322"
-      STAGEGATE_WAITFOR_TIMEOUT: 60s
-    hostname: edgex-device-rest
-    image: edgexfoundry/device-rest:4.0.0
-    networks:
-      edgex-network: null
-    ports:
-      - mode: ingress
-        host_ip: 127.0.0.1
-        target: 59986
-        published: "59986"
-        protocol: tcp
-    read_only: true
-    restart: always
-    security_opt:
-      - no-new-privileges:true
-    user: 2002:2001
-    volumes:
-      - type: bind
-        source: /etc/localtime
-        target: /etc/localtime
-        read_only: true
-        bind:
-          create_host_path: true
-      - type: volume
-        source: edgex-init
-        target: /edgex-init
-        read_only: true
-        volume: {}
-      - type: bind
-        source: /tmp/edgex/secrets/device-rest
-        target: /tmp/edgex/secrets/device-rest
-        read_only: true
-        bind:
-          selinux: z
-          create_host_path: true
-  device-virtual:
-    command:
-      - /device-virtual
-      - --registry
-      - -cp=keeper.http://edgex-core-keeper:59890
-    container_name: edgex-device-virtual
-    depends_on:
-      core-common-config-bootstrapper:
-        condition: service_started
-        required: true
-      core-data:
-        condition: service_started
-        required: true
-      core-keeper:
-        condition: service_started
-        required: true
-      core-metadata:
-        condition: service_started
-        required: true
-      security-bootstrapper:
-        condition: service_started
-        required: true
-    entrypoint:
-      - /edgex-init/ready_to_run_wait_install.sh
-    environment:
-      CLIENTS_SECURITY_SECRETSTORE_SETUP_HOST: edgex-security-secretstore-setup
-      EDGEX_SECURITY_SECRET_STORE: "true"
-      PROXY_SETUP_HOST: edgex-security-proxy-setup
-      SECRETSTORE_HOST: edgex-secret-store
-      SERVICE_HOST: edgex-device-virtual
-      STAGEGATE_BOOTSTRAPPER_HOST: edgex-security-bootstrapper
-      STAGEGATE_BOOTSTRAPPER_STARTPORT: "54321"
-      STAGEGATE_DATABASE_HOST: edgex-postgres
-      STAGEGATE_DATABASE_PORT: "5432"
-      STAGEGATE_DATABASE_READYPORT: "5432"
-      STAGEGATE_PROXYSETUP_READYPORT: "54325"
-      STAGEGATE_READY_TORUNPORT: "54329"
-      STAGEGATE_REGISTRY_HOST: edgex-core-keeper
-      STAGEGATE_REGISTRY_PORT: "59890"
-      STAGEGATE_REGISTRY_READYPORT: "54324"
-      STAGEGATE_SECRETSTORESETUP_HOST: edgex-security-secretstore-setup
-      STAGEGATE_SECRETSTORESETUP_TOKENS_READYPORT: "54322"
-      STAGEGATE_WAITFOR_TIMEOUT: 60s
-    hostname: edgex-device-virtual
-    image: edgexfoundry/device-virtual:4.0.0
-    networks:
-      edgex-network: null
-    ports:
-      - mode: ingress
-        host_ip: 127.0.0.1
-        target: 59900
-        published: "59900"
-        protocol: tcp
-    read_only: true
-    restart: always
-    security_opt:
-      - no-new-privileges:true
-    user: 2002:2001
-    volumes:
-      - type: bind
-        source: /etc/localtime
-        target: /etc/localtime
-        read_only: true
-        bind:
-          create_host_path: true
-      - type: volume
-        source: edgex-init
-        target: /edgex-init
-        read_only: true
-        volume: {}
-      - type: bind
-        source: /tmp/edgex/secrets/device-virtual
-        target: /tmp/edgex/secrets/device-virtual
-        read_only: true
-        bind:
-          selinux: z
-          create_host_path: true
   mqtt-broker:
     command:
       - /usr/sbin/mosquitto
@@ -900,7 +746,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: "8489694920704"
+          memory: "8489686532096"
     entrypoint:
       - /edgex-init/secretstore_wait_install.sh
     environment:
@@ -924,7 +770,7 @@ services:
       STAGEGATE_WAITFOR_TIMEOUT: 60s
     hostname: edgex-secret-store
     image: openbao/openbao:2.1.1
-    memswap_limit: "8489694920704"
+    memswap_limit: "8489686532096"
     networks:
       edgex-network: null
     ports:
@@ -1072,7 +918,6 @@ services:
       - /edgex-init/proxy_setup_wait_install.sh
     environment:
       CLIENTS_SECURITY_SECRETSTORE_SETUP_HOST: edgex-security-secretstore-setup
-      EDGEX_ADD_PROXY_ROUTE: device-rest.http://edgex-device-rest:59986
       EDGEX_SECURITY_SECRET_STORE: "true"
       PROXY_SETUP_HOST: edgex-security-proxy-setup
       SECRETSTORE_HOST: edgex-secret-store
@@ -1140,8 +985,6 @@ services:
         required: true
     environment:
       CLIENTS_SECURITY_SECRETSTORE_SETUP_HOST: edgex-security-secretstore-setup
-      EDGEX_ADD_KNOWN_SECRETS: postgres[app-rules-engine],message-bus[app-rules-engine],message-bus[device-rest],message-bus[device-virtual]
-      EDGEX_ADD_SECRETSTORE_TOKENS: ""
       EDGEX_GROUP: "2001"
       EDGEX_SECURITY_SECRET_STORE: "true"
       EDGEX_USER: "2002"

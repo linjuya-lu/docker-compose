@@ -1,0 +1,30 @@
+# device-lpmp.compose.yml
+# 仅部署 device-lpmp，一键加入现有的 edgex 网络并挂载串口/配置
+services:
+  device-lpmp:
+    image: edgexfoundry/device-lpmp:1.0.0
+    container_name: edgex-device-lpmp
+    hostname: edgex-device-lpmp
+    restart: unless-stopped
+    networks:
+      - edgex-network
+    environment:
+      EDGEX_SECURITY_SECRET_STORE: "false"
+      SERVICE_HOST: edgex-device-lpmp
+    command: ["-cp=keeper.http://edgex-core-keeper:59890","--registry"]
+    ports:
+      - "59908:59908"
+    # 把本机配置挂进容器（你的驱动在找 /cmd/res/...）
+    volumes:
+      - "./cmd/res:/cmd/res:ro"
+      # 如需热插拔更稳，可加：- "/run/udev:/run/udev:ro"
+    # 映射宿主串口到容器
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    # 注意：depends_on 只对同一 compose 文件内的服务有效，
+    # 若 core-* 等由另一份 compose 起，这里别写 depends_on。
+
+networks:
+  edgex-network:
+    external: true
+    name: edgex_edgex-network

@@ -1083,11 +1083,11 @@ portainer-down:
 build: build-canned build-taf
 
 build-canned:
-	make compose ds-rest ds-virtual
-	make compose ds-rest ds-virtual asc-sample
-	make compose ds-rest ds-virtual no-secty
-	make compose ds-rest ds-virtual asc-sample no-secty
-	make compose ds-rest ds-virtual zero-trust
+	make compose 
+	make compose asc-sample
+	make compose no-secty
+	make compose asc-sample no-secty
+	make compose zero-trust
 
 build-taf:
 	make taf-compose taf-secty mqtt-verbose
